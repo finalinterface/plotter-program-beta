@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Sabirov Kamal"><meta name="dcterms.creator" content="Sabirov Kamal · https://github.com/finalinterface"><link rel="author" href="https://github.com/finalinterface"><link rel="icon" href="op-studio.svg">
+<title>Only Plotter Studio</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<main id="home" class="hub" inert>
+  <div class="homehead"><div class="app-name"><img class="brand-mark" width="36" height="36" alt="" src="op-studio.svg"><h1>Only Plotter Studio</h1></div>
+    <div id="homeActions"><div id="appActions" class="app-actions">
+  <button id="theme" class="theme-switch" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.4A8.6 8.6 0 0 1 9.6 4 8.6 8.6 0 1 0 20 14.4Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button>
+  <button id="deviceBtn"><i id="lamp"></i><span id="conn">Плоттер</span></button>
+    </div></div>
+  </div>
+  <section class="projects-area" aria-labelledby="projectsTitle">
+    <div class="section-title"><h2 id="projectsTitle">Проекты</h2><button class="primary" id="newBtn">＋ Новый проект</button></div><div id="cards"></div>
+  </section>
+  <section class="profiles-area" aria-labelledby="profilesTitle">
+    <div class="section-title"><h2 id="profilesTitle">Редактор почерка</h2><button id="openProfiles">Открыть редактор →</button></div><div id="profileShelf"></div>
+  </section>
+</main>
+<main id="studio" class="hub" hidden>
+  <button id="studioBack" class="back-link">← В главное меню</button>
+  <div class="homehead"><h1>Редактор почерка</h1><div id="studioActions"></div></div>
+  <div class="studio-layout">
+    <section class="studio-list" aria-labelledby="profileListTitle">
+      <h2 id="profileListTitle">Мои почерки</h2><div id="profileList"></div>
+      <div class="catalog-actions"><button id="addProfile">＋ Добавить почерк</button>
+        <input id="profileFile" type="file" accept=".ttf,.otf,.nvh" hidden></div>
+    </section>
+    <div class="studio-main">
+      <section class="ai-panel" aria-labelledby="aiTitle"><div><h2 id="aiTitle">Редактирование через ИИ</h2><button id="aiEditFont">Открыть чат</button></div></section>
+      <form id="profileForm" class="studio-card">
+        <div class="specimen-heading"><h2 id="profileTitle">Образец письма</h2><button id="deleteProfile" type="button">Удалить почерк</button><button id="exportProfile" type="button">Экспорт .ttf</button></div>
+        <div class="specimen"><svg id="profilePreview" role="img" aria-label="Образец письма выбранным почерком"></svg></div>
+        <label for="profileName">Название почерка</label><input id="profileName" required maxlength="70" autocomplete="off">
+        <div class="profile-tuning">
+          <label for="profileStretch"><span>Ширина букв <output id="stretchValue" for="profileStretch"></output></span><input id="profileStretch" type="range" min="75" max="130" step="1"></label>
+          <label for="profileSlant"><span>Наклон <output id="slantValue" for="profileSlant"></output></span><input id="profileSlant" type="range" min="-20.3" max="20.3" step="0.1"></label>
+        </div>
+        <div class="profile-actions"><span id="profileStatus" role="status"></span><button type="submit" class="primary" id="saveProfile">Сохранить почерк</button></div>
+      </form>
+    </div>
+  </div>
+</main>
+<main id="editor" hidden>
+<div class="titlebar"><button id="homeBtn" class="back" title="В главное меню" aria-label="В главное меню"><span aria-hidden="true">←</span></button>
+<div class="file-info"><input id="name" aria-label="Название проекта" maxlength="100"><span id="saved" role="status"></span></div>
+<div class="spring"></div>
+<button id="mobileTools" aria-controls="toolsPanel" aria-expanded="false">Панель</button>
+<button id="export">Экспорт G-code</button><button class="primary" id="print">Печать</button><div id="projectActions"></div></div>
+<div class="work">
+<aside id="toolsPanel" aria-label="Инструменты проекта"><div class="sidebar-scroll"><div id="board"><section class="widget" data-widget="content"><div class="widget-head"><h2>Содержание</h2></div><textarea id="text" placeholder="Начни писать…" aria-label="Текст проекта"></textarea>
+<div class="content-actions"><button id="import">Импорт файла</button><button id="aiDocument">Чат документа</button></div><input hidden id="file" type="file" accept=".pdf,.txt,.md,.json,.nvp,.docx,.svg,.png,.jpg,.jpeg">
+</section><section class="widget" data-widget="font"><div class="widget-head"><h2>Почерк</h2></div><label class="sr-only" for="fontChoice">Почерк проекта</label><select id="fontChoice"></select><button id="editProjectProfile" class="edit-profile">Открыть редактор почерка</button></section>
+<section class="widget" data-widget="size"><div class="widget-head"><h2>Размер почерка</h2></div><label class="sr-only" for="size">Размер почерка</label><select id="size"><option value="classic">Классический · 3,5 мм</option><option value="medium">Средне-уменьшенный · 3,4 мм</option><option value="small">Мелкий · 2,1 мм</option><option value="minimum">Минимальный · 2 мм</option><option value="custom">Свой размер</option></select><label for="customSize" id="customSizeField" hidden>Высота строчной буквы, мм<input id="customSize" type="number" min="1" max="12" step=".1" value="3.5"></label>
+</section><section class="widget" data-widget="speed" hidden data-intro="Выбери скорость письма плоттера." data-description="Доступны четыре режима — от 3 000 до 13 000 мм/мин."><div class="widget-head"><h2>Движение пера</h2></div><label>Скорость письма<select id="speed"><option value="3000">Низкая · 3 000 мм/мин</option><option value="4000">Стандарт · 4 000 мм/мин</option><option value="8000">Быстрая · 8 000 мм/мин</option><option value="13000">Максимум · 13 000 мм/мин</option></select>
+</label>
+</section><section class="widget" data-widget="margins" hidden data-intro="Задай отступы текста от краёв листа." data-description="Настрой каждый лист отдельно или примени одни поля ко всем страницам проекта."><div class="widget-head"><h2>Поля текста</h2></div><label>Режим полей<select id="scope" aria-describedby="scopeHint"><option value="page">У каждого листа свои</option><option value="all">Общие для всех листов</option></select></label><p class="field-hint" id="scopeHint"></p><fieldset class="text-insets"><legend>Расстояние от края бумаги до текста</legend><p class="unit-hint" id="textUnits">В клетках · 1 клетка = 5 мм</p><div class="pair" id="margins"></div></fieldset></section><section class="widget" data-widget="drawings" hidden data-intro="Вставь чертёж или изображение в текст." data-description="Загрузи SVG, PNG или JPEG и задай ширину рисунка в клетках."><div class="widget-head"><h2>Чертежи</h2></div><button id="addsvg">Добавить чертёж</button><input hidden id="svgfile" type="file" accept=".svg,.png,.jpg,.jpeg">
+<div id="figtools"></div></section><section class="widget" data-widget="spelling" hidden data-intro="Управляй заменой «ё» на «е»." data-description="Включи замену для рукописных страниц. Исходный текст проекта сохранится."><div class="widget-head"><h2>Текст</h2></div><label class="check"><input type="checkbox" id="yo">Заменять ё на е</label>
+</section></div><button id="libraryBtn" aria-haspopup="dialog"><span aria-hidden="true">＋</span> Добавить инструмент</button></div><div id="resizeBar" title="Потяни, чтобы изменить ширину панели" role="separator" aria-label="Ширина панели" tabindex="0" aria-orientation="vertical" aria-valuemin="350" aria-valuemax="480"></div></aside>
+<section class="desk">
+<div class="toptools">
+  <fieldset><legend>Размер листа</legend><div class="tool-fields">
+    <label>Ширина, кл.<input id="w" type="number" min="4" max="42" step=".1" aria-describedby="sheetUnits"></label>
+    <label>Высота, кл.<input id="h" type="number" min="4" max="60" step=".1" aria-describedby="sheetUnits"></label>
+  </div></fieldset>
+  <fieldset class="placement"><legend>Положение на плоттере</legend><div class="tool-fields">
+    <label hidden>Угол привязки<select id="anchor"><option value="bl">Нижний левый</option><option value="tr">Верхний правый</option></select></label>
+    <div><span class="anchor-label">Опорный угол</span><div class="anchor-picker" role="group" aria-label="Опорный угол"><button type="button" data-anchor="bl" aria-pressed="true" aria-label="Нижний левый угол" title="Нижний левый угол">↙</button><button type="button" data-anchor="tr" aria-pressed="false" aria-label="Верхний правый угол" title="Верхний правый угол">↗</button></div></div>
+    <label id="leftField">Слева, кл.<input id="left" type="number" min="0" step=".5" aria-describedby="sheetUnits"></label>
+    <label id="bottomField">Снизу, кл.<input id="bottom" type="number" min="0" step=".5" aria-describedby="sheetUnits"></label>
+    <label id="topField">Сверху, кл.<input id="top" type="number" min="0" step=".5" aria-describedby="sheetUnits"></label>
+    <label id="rightField">Справа, кл.<input id="right" type="number" min="0" step=".5" aria-describedby="sheetUnits"></label>
+  </div></fieldset>
+  <span id="sheetUnits" class="unit-hint">1 клетка = 5 мм</span>
+</div>
+<div class="canvashead"><span id="dims"></span><div class="spring"></div><label class="inline">Отображение листа<select id="paper"><option value="grid">Клетки</option><option value="dots">Точки</option><option value="plain">Чистый лист</option></select></label>
+<label class="check"><input type="checkbox" id="bed">Показать рабочее поле</label>
+</div>
+<div class="stage" id="stage">
+<div id="folio">
+<button type="button" id="prevPage" class="neighbor previous" hidden></button>
+<svg id="sheet" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Открыть увеличенный лист"></svg>
+<button type="button" id="nextPage" class="neighbor following" hidden></button>
+</div>
+</div>
+<div class="tray">
+<div class="tray-tools"><strong>Страницы</strong>
+<button id="all">Выбрать все</button>
+<button id="none">Снять выбор</button>
+<nav id="railNav" aria-label="Листание страниц" hidden><button id="railPrev" aria-label="Предыдущий лист">‹</button><output id="railPosition"></output><button id="railNext" aria-label="Следующий лист">›</button></nav>
+</div>
+<div id="slides">
+</div>
+</div>
+</section>
+</div>
+</main>
+<div id="notice" hidden role="alert">
+</div>
+<dialog id="importPreview" aria-labelledby="importTitle"><header class="dialog-heading"><div><h2 id="importTitle">Предпросмотр импорта</h2><small id="importFilename"></small></div><button data-close="importPreview" aria-label="Закрыть">×</button></header>
+<p id="importStatus" role="status"></p><div id="pdfEditor" hidden><div class="import-toolbar"><button id="pdfPrev">←</button><output id="pdfIndex"></output><button id="pdfNext">→</button><button id="regionAdd">Выделить чертёж</button><button id="regionRemove">Убрать выделение</button></div><div id="pdfCanvasBox"><canvas id="pdfCanvas"></canvas></div></div>
+<div id="importBlocks"></div><footer><button data-close="importPreview">Отмена</button><button class="primary" id="importApply">Применить к проекту</button></footer></dialog>
+<dialog id="viewer" aria-labelledby="viewerTitle">
+  <header class="viewer-bar"><strong id="viewerTitle">Просмотр листа</strong><div class="spring"></div>
+    <button id="zoomOut" aria-label="Уменьшить">−</button><output id="zoomValue"></output><button id="zoomIn" aria-label="Увеличить">+</button>
+    <button id="zoomFit">Весь лист</button><button data-close="viewer" aria-label="Закрыть просмотр" autofocus>×</button></header>
+  <div id="viewPort" tabindex="0" aria-label="Колесо меняет масштаб, перетаскивание перемещает лист"><svg id="largeSheet" role="img" aria-label="Увеличенный лист"></svg></div>
+</dialog>
+<dialog id="fontMethod" aria-labelledby="fontMethodTitle">
+  <div class="dialog-heading"><h2 id="fontMethodTitle">Добавить почерк</h2><button data-close="fontMethod" aria-label="Закрыть">×</button></div>
+  <button class="method-choice" id="loadFont"><strong>Загрузить готовый шрифт</strong><small>Выбрать файл TTF или OTF</small></button>
+  <button class="method-choice" id="createFontAI"><strong>Создать почерк через ИИ</strong><small>По описанию или фото тетрадной записи</small></button>
+</dialog>
+<dialog id="aiDialog" aria-labelledby="developmentTitle">
+  <div class="chat-underlay" inert aria-hidden="true">
+  <div class="dialog-heading"><h2 id="chatTitle">Чат с ИИ</h2><button data-close="aiDialog" aria-label="Закрыть чат">×</button></div>
+  <div class="chat-toolbar"><label class="sr-only" for="modelChoice">Модель чата</label><select id="modelChoice"></select>
+    <button id="editModel" hidden>Изменить модель</button><button id="newChat" hidden>Новый диалог</button></div>
+  <div id="chatLog" role="log" aria-live="polite"></div>
+  <div class="chat-actions"><button id="sendToContent" hidden title="Собрать итоговый текст из всего диалога · /вставить">Перенести в содержание</button>
+    <button id="buildSample" hidden title="Подготовить образец по диалогу · /образец">Подготовить образец</button><button id="chatApply" hidden></button></div>
+  <form id="chatForm"><label for="chatPrompt" class="sr-only">Сообщение</label><textarea id="chatPrompt" rows="2" placeholder="Напиши сообщение…" required></textarea>
+    <div class="chat-actions"><button id="attachSource" type="button">Прикрепить материал</button><input id="chatFile" hidden type="file"><span id="sourceName"></span><button type="button" id="clearSource" hidden aria-label="Убрать вложение">×</button><button class="primary" id="chatSend">Отправить</button></div>
+  </form><div id="chatStatus" role="status"></div>
+  </div><div class="development-cover"><strong id="developmentTitle">В разработке…</strong><button data-close="aiDialog" aria-label="Закрыть">×</button></div>
+</dialog>
+<dialog id="modelDialog" aria-labelledby="modelTitle">
+  <div class="dialog-heading"><h2 id="modelTitle">Добавить модель</h2><button data-close="modelDialog" aria-label="Закрыть настройки модели">×</button></div>
+  <form id="modelForm"><div class="model-fields"><label>Название в списке<input id="modelLabel" maxlength="80" placeholder="Например, для конспектов"></label>
+    <label>Тип API<select id="modelApi"><option value="openai">OpenAI / совместимый API</option><option value="anthropic">Anthropic Messages</option><option value="ollama">Ollama</option></select></label>
+    <label>Базовый адрес API<input id="modelUrl" type="url" required spellcheck="false"></label><label>ID модели<input id="modelName" required maxlength="200" autocomplete="off"></label>
+    <label>Ключ на эту сессию<input id="modelKey" type="password" autocomplete="off"></label></div>
+    <p id="modelError" role="status"></p><footer><button type="button" data-close="modelDialog">Отмена</button><button class="primary">Сохранить модель</button></footer></form>
+</dialog>
+<dialog id="confirmAction" aria-labelledby="confirmMessage"><form method="dialog"><p id="confirmMessage"></p>
+  <footer><button value="cancel" autofocus>Отмена</button><button value="ok">Подтвердить</button></footer>
+</form></dialog>
+<dialog id="widgetLib" aria-labelledby="panelTitle">
+  <div class="catalog-header"><h2 id="panelTitle">Каталог инструментов</h2><button class="catalog-close" data-close="widgetLib" aria-label="Закрыть каталог" autofocus>×</button></div>
+  <div id="widgetList"></div>
+</dialog>
+<dialog id="webPrint"><h2>Печать на плоттере</h2><p>Скачай G-code для выбранных страниц и открой его в сетевом интерфейсе плоттера. Для управления пером и очередью через USB или Wi-Fi запусти локальную версию.</p>
+<div class="actions"><button id="webExport" class="primary">Скачать G-code</button></div><footer><button data-close="webPrint">Закрыть</button></footer></dialog>
+<dialog id="entry">
+<form method="dialog">
+<h2>Новый проект</h2>
+<label>Название<input id="newName" required maxlength="100" value="Новый проект">
+</label>
+<footer>
+<button value="cancel" formnovalidate>Отмена</button>
+<button value="ok" class="primary">Создать</button>
+</footer>
+</form>
+</dialog>
+<dialog id="device">
+<h2 id="deviceTitle">Управление плоттером</h2>
+<div id="preparing" hidden aria-live="polite"><i></i><p>Подготавливаем выбранные листы. Подожди немного…</p></div>
+<nav id="printSteps" hidden aria-label="Этапы печати"></nav>
+<div id="status" role="status">
+</div>
+<p id="hint"></p><p id="deviceError" role="alert" hidden></p>
+<details id="connectionPanel" open><summary>Подключение</summary>
+<label>Подключение<select id="transport"><option value="usb">USB</option><option value="wifi">Wi-Fi · GRBL по TCP</option><option value="demo">Имитатор</option></select>
+</label>
+<label id="addressLabel">Порт или адрес<input id="address" list="ports" placeholder="COM3 или /dev/cu.…"><datalist id="ports"></datalist>
+</label>
+<details id="portal"><summary>Подключение через сеть</summary><p>Подключись к сети машины и открой её штатный портал по адресу из инструкции. Для него можно скачать выбранные страницы отдельно в G-code.</p>
+<button id="portalExport">Скачать выбранные</button>
+</details>
+<div class="actions">
+<button id="connectHome" class="primary">Подключить и вернуться в ноль</button>
+<button id="connect">Только подключить</button>
+<button id="disconnect">Отключить</button>
+</div>
+</details>
+<section id="zeroStep" class="device-section"><h3>Рабочий ноль</h3>
+<div class="actions">
+<button id="park">В рабочий ноль</button>
+</div>
+<details id="calibration"><summary>Привязка и диагностика</summary><div id="jogs" hidden>
+<label>Шаг установки нуля<select id="jogstep"><option value="1">1 мм</option><option value="5">5 мм</option></select>
+</label>
+<div class="actions">
+<button data-jog="left">← X</button>
+<button data-jog="right">X →</button>
+<button data-jog="down">↓ Y</button>
+<button data-jog="up">Y ↑</button>
+</div>
+</div><div class="actions">
+<button id="zero">Назначить здесь ноль XY</button>
+<button id="checkStatus">Проверить состояние</button>
+<button id="homing">Поиск по концевикам</button>
+<button id="unlock">Снять Alarm</button>
+</div>
+</details></section>
+<section id="penStep" class="device-section"><h3>Перо</h3>
+<div class="actions">
+<button id="penup">Поднять перо</button>
+<button id="pendown">Опустить перо</button>
+</div>
+</section>
+<section id="jobStep" class="device-section"><h3>Печать</h3>
+<div class="actions">
+<button id="prep">Подготовить выбранные</button>
+<button class="primary" id="go">Готово · печатать</button>
+<button id="pause">Пауза</button>
+<button id="resume">Продолжить с места паузы</button>
+<button id="restart">В ноль и заново эту страницу</button>
+<button id="drop">Снять очередь</button>
+</div>
+<p id="printSummary" role="status" hidden></p><div id="printFilm"></div><button id="jobExport" hidden>Скачать G-code выбранных листов</button><progress id="progress" max="100" value="0"></progress></section>
+<footer>
+<button class="stop" id="stop">Аварийный стоп</button><button id="stepBack" hidden>Назад</button><button id="stepNext" class="primary" hidden>Далее</button><button id="close">В редактор</button>
+</footer>
+</dialog>
+<script src="opentype.min.js"></script>
+<script src="truetype.js"></script>
+<script src="handwriting.js">
+</script>
+<script src="shape.js">
+</script>
+<script src="layout.js">
+</script>
+<script src="raster.js">
+</script>
+<script src="import.js">
+</script>
+<script src="web-store.js"></script>
+<script src="app.js">
+</script>
+<script src="workspace.js"></script>
+<script src="profiles.js"></script>
+<script src="figures.js"></script><script src="pdf-import.js"></script><script src="import-preview.js"></script><script src="print-flow.js"></script><script src="viewer.js"></script><script src="ai.js"></script>
+</body>
+</html>
